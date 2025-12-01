@@ -14,36 +14,28 @@
 # - Use the `input()` function to capture user input.
 # - Utilize the `in` operator to check for vowels.
 # - Ensure to provide feedback for non-alphabetical or invalid entries.
-
 def check_letter():
     user_input = input("Please enter a letter (a-z or A-Z): ")
 
-    # Input Validation
+    # Input Validation: Must be a single, alphabetical character.
     if len(user_input) != 1 or not user_input.isalpha():
         print("Invalid input. Please enter a single alphabetical letter.")
         return
 
-   
-
-    # Normalize the input for simple comparison
+    # Normalize the input to lowercase for simple comparison
     letter = user_input.lower()
     
     vowels = "aeiou"
     
-    # Checks if it's a vowel (using 'in') or a consonant
+    # Check if it's a vowel (using 'in') or a consonant
     if letter in vowels:
         print(f"The letter {user_input} is a vowel.")
     else:
+        # If it passed validation but is not a vowel, it must be a consonant.
         print(f"The letter {user_input} is a consonant.")
         
-    
-
-# check_letter()
-
-# Call the function
+# Call the function for Exercise 1
 check_letter()
-
-
 
 
 # Exercise 2: Old enough to vote?
@@ -61,11 +53,11 @@ check_letter()
 # - Use the `input()` function to capture the user's age.
 # - Use `int()` to convert the input to an integer. Ensure to handle any conversion errors gracefully.
 # - Use a conditional statement to check if the age meets the minimum voting age requirement.
-
 def check_voting_eligibility():
     # Your control flow logic goes here
 
     try:
+        # Attempt to convert input to an integer
         age = int(input("Please enter your age: "))
         
         # Input Validation
@@ -80,14 +72,14 @@ def check_voting_eligibility():
             print("You are eligible to vote.")
         else:
             print("You are not eligible to vote.")
+            
+    except ValueError:
+        # Handles cases where the user inputs non-numeric text
+        print("Invalid input. Please enter a whole number for your age.")
 
 
-
-# Call the function
+# Call the function for Exercise 2
 check_voting_eligibility()
-
-
-
 
 
 # Exercise 3: Calculate Dog Years
@@ -113,24 +105,27 @@ def calculate_dog_years():
 
     try:
         dog_age = int(input("Input a dog's age: "))
-        
-        if dog_age < 0:
-            print("Invalid input. Age cannot be negative.")
-            return
-        
-        if dog_age <= 2:
-            dog_years = dog_age * 10
-        else:
-            dog_years = 20 + (dog_age - 2) * 7
-        
-        print(f"The dog's age in dog years is {dog_years}.")
+    except ValueError:
+        print("Invalid input. Please enter a whole number for the dog's age.")
+        return
+
+    if dog_age < 0:
+        print("Invalid input. Age cannot be negative.")
+        return
+    
+    # Calculation Logic
+    if dog_age <= 2:
+        # First 2 years count as 10 dog years each
+        dog_years = dog_age * 10
+    else:
+        # First two years are 20, plus subsequent years count as 7
+        dog_years = 20 + (dog_age - 2) * 7
+    
+    print(f"The dog's age in dog years is {dog_years}.")
 
 
-
-# Call the function
+# Call the function for Exercise 3
 calculate_dog_years()
-
-
 
 
 # Exercise 4: Weather Advice
@@ -148,27 +143,29 @@ calculate_dog_years()
 #
 # Hints:
 # - Use logical operators (`AND`, `OR`, `NOT`) in your if statements to handle multiple conditions.
-
 def weather_advice():
     # Your control flow logic goes here
 
+    # Get and normalize inputs
     cold = input("Is it cold? (yes/no): ").strip().lower()
     raining = input("Is it raining? (yes/no): ").strip().lower()
+    
+    # Convert 'yes'/'no' answers to boolean values for easier use in conditions
     is_cold = cold == 'yes'
     is_raining = raining == 'yes'
+    
+    # Use logical operators (AND, NOT) to check all four scenarios
     if is_cold and is_raining:
         print("Wear a waterproof coat.")
     elif is_cold and not is_raining:
         print("Wear a warm coat.")
     elif not is_cold and is_raining:
         print("Carry an umbrella.")
-    else:
+    else: # This covers the case where it is NOT cold AND NOT raining
         print("Wear light clothing.")
 
-# Call the function
+# Call the function for Exercise 4
 weather_advice()
-
-
 
 
 # Exercise 5: What's the Season?
@@ -189,7 +186,6 @@ weather_advice()
 # - Use 'in' to check if a string is in a list or tuple.
 # - Adjust the season based on the day of the month when needed.
 # - Ensure to validate input formats and handle unexpected inputs gracefully.
-
 def determine_season():
     # Your control flow logic goes here
 
@@ -198,26 +194,43 @@ def determine_season():
 
     try:
         day = int(day_input)
+    except ValueError:
+        print("Invalid day input. Please enter a number.")
+        return
         
-        if month not in ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]:
-            print("Invalid month input.")
-            return
-        
-        if day < 1 or day > 31:
-            print("Invalid day input.")
-            return
-        
-        # Determine the season
-        if (month == "Dec" and day >= 21) or (month in ["Jan", "Feb"]) or (month == "Mar" and day <= 19):
-            season = "Winter"
-        elif (month == "Mar" and day >= 20) or (month in ["Apr", "May"]) or (month == "Jun" and day <= 20):
-            season = "Spring"
-        elif (month == "Jun" and day >= 21) or (month in ["Jul", "Aug"]) or (month == "Sep" and day <= 21):
-            season = "Summer"
-        else:
-            season = "Fall"
-        
-        print(f"{month} {day} is in {season}.")
+    # Month validation
+    valid_months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    if month not in valid_months:
+        print("Invalid month input.")
+        return
+    
+    # Day validation (basic check)
+    if day < 1 or day > 31:
+        print("Invalid day input. Day must be between 1 and 31.")
+        return
+    
+    # Determine the season using complex conditions
+    
+    # Dec 21 - Mar 19: Winter
+    if (month == "Dec" and day >= 21) or (month in ["Jan", "Feb"]) or (month == "Mar" and day <= 19):
+        season = "Winter"
+    # Mar 20 - Jun 20: Spring
+    elif (month == "Mar" and day >= 20) or (month in ["Apr", "May"]) or (month == "Jun" and day <= 20):
+        season = "Spring"
+    # Jun 21 - Sep 21: Summer
+    elif (month == "Jun" and day >= 21) or (month in ["Jul", "Aug"]) or (month == "Sep" and day <= 21):
+        season = "Summer"
+    # Sep 22 - Dec 20: Fall (Everything else that passed validation)
+    else:
+        season = "Fall"
+    
+    print(f"{month} {day} is in {season}.")
 
-# Call the function
+# Call the function for Exercise 5
 determine_season()
+
+
+
+
+
+
